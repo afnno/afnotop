@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "afnotop",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+  // Re-enable once afno.top is added to the Cloudflare account:
+  // "routes": [
+  //   { "pattern": "afno.top", "custom_domain": true }
+  // ]
+}
