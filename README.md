@@ -1,45 +1,50 @@
 # afno.top
 
-Free browser tools - PDF utilities and a background remover - hosted at
-**afno.top**.
+Personal corner of the internet by Afnan Omer:
 
-Everything runs **client-side**: files are processed in the browser and are
-never uploaded to a server. That keeps it private, and it keeps hosting free
-(a static site on Cloudflare Workers).
+- **afno.top** - landing page
+- **tools.afno.top** - free browser tools (PDF, images, video, text)
+
+Everything runs **client-side**: files are processed in the browser and never
+uploaded. Hosting is free static Cloudflare Workers.
 
 ## Tools
 
-| Tool | What it does |
-|---|---|
-| Merge PDFs | Combine several PDFs into one, reorderable |
-| Extract pages | Keep only the pages you want |
-| Rotate PDF | Rotate all pages 90/180/270 |
-| Delete pages | Remove unwanted pages |
-| PDF → images | Render pages to PNG/JPG, download as ZIP |
-| Images → PDF | Photos/scans into one PDF (A4/Letter/fit) |
-| Background remover | AI cutout running locally via ONNX |
+**PDF** - Merge, Extract pages, Rotate, Delete pages, Split, PDF → images,
+Images → PDF, Watermark
 
-Libraries (pdf-lib, pdf.js, JSZip, @imgly/background-removal) are loaded lazily
-from jsDelivr only when a tool is used, so the page itself stays tiny.
+**Images** - Background remover (AI, local), Compress & convert
+
+**Video** - Extract frames, Extract audio (WAV), Video info
+
+**Text & Dev** - JSON formatter, Base64, Hash generator, UUID, QR code,
+Color converter, Case converter, Password generator
+
+Libraries (pdf-lib, pdf.js, JSZip, @imgly/background-removal, qrcode-generator)
+are lazy-loaded from jsDelivr only when a tool is used.
 
 ## Development
 
 ```bash
 npm install
-npm run dev     # http://localhost:8788
+npm run dev         # landing page  -> http://localhost:8787
+npm run dev:tools   # tools app     -> http://localhost:8788
 ```
 
 ## Deploy
 
 ```bash
-npm run deploy  # Cloudflare Workers static assets, custom domain afno.top
+npm run deploy      # deploys both workers (afno.top + tools.afno.top)
 ```
 
 ## Structure
 
 ```
-public/index.html   shell
-public/app.js       tool logic (no build step)
-public/styles.css   styles - portfolio-inspired, teal accent
-wrangler.jsonc      static assets + afno.top custom domain
+public/               landing page (afno.top)
+tools/                tools app (tools.afno.top)
+  index.html          shell
+  app.js              tool logic (no build step)
+  styles.css          shared design, teal accent
+wrangler.jsonc        afno.top worker
+wrangler.tools.jsonc  tools.afno.top worker
 ```

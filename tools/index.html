@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tools - afno.top</title>
+  <meta name="description" content="Free browser tools: PDF, image, video and text utilities that run entirely in your browser. Nothing is uploaded.">
+  <meta name="theme-color" content="#060f11">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>(function(){var t=localStorage.getItem("theme")||"dark";document.documentElement.dataset.theme=t;})();</script>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+
+  <nav class="topnav">
+    <a class="brand" href="/">tools<em>.afno.top</em></a>
+    <div class="nav-links">
+      <a href="https://afno.top">Home</a>
+      <a href="https://afnano.com" target="_blank" rel="noopener">Portfolio</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" aria-label="Toggle light/dark mode">◐</button>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero" id="top">
+      <h1>Useful tools, zero uploads.</h1>
+      <p>Everything here runs inside your browser - your files never leave your device. Free, no sign-up, no limits.</p>
+      <div class="badge-row">
+        <span class="badge"><b>100%</b> private</span>
+        <span class="badge"><b>0</b> files uploaded</span>
+        <span class="badge"><b>free</b> forever</span>
+      </div>
+    </section>
+
+    <section id="home">
+      <div id="toolSections"></div>
+    </section>
+
+    <section id="tool" class="panel-view hidden">
+      <div class="panel-head">
+        <button class="back-btn" id="backBtn">← All tools</button>
+        <h2 id="toolTitle"></h2>
+      </div>
+      <div class="workbench" id="toolBody"></div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    tools.afno.top - made by <a href="https://afnano.com" target="_blank" rel="noopener">Afnan Omer</a> · files are processed locally, never uploaded
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -3,58 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>afno.top - Free browser tools: PDF utilities & background remover</title>
-  <meta name="description" content="Free online tools that run entirely in your browser: merge, split, rotate and convert PDFs, remove image backgrounds. Your files never leave your device.">
-  <meta property="og:title" content="afno.top - Free browser tools">
-  <meta property="og:description" content="PDF tools and a background remover that run 100% in your browser. Nothing is uploaded.">
+  <title>afno.top</title>
+  <meta name="description" content="afno.top - a small corner of the internet by Afnan Omer. Home of free, private browser tools.">
   <meta name="theme-color" content="#060f11">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
   <script>(function(){var t=localStorage.getItem("theme")||"dark";document.documentElement.dataset.theme=t;})();</script>
+  <style>
+    :root {
+      --accent: #2dd4bf; --accent-2: #818cf8;
+      --bg: #060f11; --text: #e6e9f0; --card: #0d1a1d;
+      --border: rgba(230,233,240,.10); --muted: rgba(230,233,240,.58);
+      --heading: "Space Grotesk", system-ui, sans-serif; --body: "Inter", system-ui, sans-serif;
+    }
+    [data-theme="light"] { --bg: #f4f8f7; --text: #0b1a1d; --card: #fff; --border: rgba(11,26,29,.12); --muted: rgba(11,26,29,.6); --accent: #0d9488; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--body); background: var(--bg); color: var(--text); min-height: 100vh;
+      display: flex; flex-direction: column; line-height: 1.6; overflow-x: hidden;
+      transition: background .3s, color .3s;
+    }
+    h1, h2 { font-family: var(--heading); line-height: 1.15; }
+    a { color: var(--accent); text-decoration: none; }
+    .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .aurora i { position: absolute; border-radius: 50%; opacity: .3; }
+    .aurora i:nth-child(1) { width: 70vmax; height: 70vmax; left: -25%; top: -30%; background: radial-gradient(circle, rgba(45,212,191,.55), transparent 65%); }
+    .aurora i:nth-child(2) { width: 55vmax; height: 55vmax; right: -20%; top: -10%; background: radial-gradient(circle, rgba(129,140,248,.45), transparent 65%); }
+    [data-theme="light"] .aurora i { opacity: .2; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 1.4rem; max-width: 900px; margin: 0 auto; width: 100%; }
+    .brand { font-family: var(--heading); font-weight: 700; color: var(--text); font-size: 1.05rem; }
+    .brand em { color: var(--accent); font-style: normal; }
+    nav .links { display: flex; gap: 1rem; align-items: center; }
+    nav .links a { color: var(--muted); font-size: .88rem; font-weight: 600; }
+    nav .links a:hover { color: var(--text); }
+    .theme-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; font-size: 1rem; transition: transform .2s; }
+    .theme-btn:hover { transform: rotate(18deg); }
+    main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem 1.2rem; text-align: center; }
+    .kicker { color: var(--accent); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .78rem; }
+    h1 {
+      font-size: clamp(2.6rem, 11vw, 5.2rem); letter-spacing: -.04em; margin-top: .4rem;
+      background: linear-gradient(120deg, var(--text) 35%, var(--accent) 70%, var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .sub { color: var(--muted); max-width: 52ch; margin-top: .7rem; }
+    .cta-grid { display: grid; gap: .9rem; margin-top: 2.4rem; width: min(680px, 100%); grid-template-columns: 1fr; }
+    @media (min-width: 620px) { .cta-grid { grid-template-columns: 1.4fr 1fr; } }
+    .cta-card {
+      display: flex; flex-direction: column; gap: .35rem; text-align: left;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 1.3rem 1.4rem; color: var(--text);
+      transition: transform .18s, border-color .18s, box-shadow .18s;
+    }
+    .cta-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 50%, transparent); box-shadow: 0 16px 36px rgba(0,0,0,.3); text-decoration: none; }
+    .cta-card .ico { font-size: 1.7rem; }
+    .cta-card h2 { font-size: 1.15rem; }
+    .cta-card p { color: var(--muted); font-size: .88rem; }
+    .cta-card .go { color: var(--accent); font-weight: 700; font-size: .88rem; margin-top: .3rem; }
+    .chips { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .4rem; }
+    .chips span { font-size: .7rem; font-weight: 700; padding: .15rem .6rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+    footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 1.6rem 1rem 2rem; border-top: 1px solid var(--border); max-width: 900px; margin: 0 auto; width: 100%; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--accent); }
+  </style>
 </head>
 <body>
   <div class="aurora" aria-hidden="true"><i></i><i></i></div>
 
-  <nav class="topnav">
+  <nav>
     <a class="brand" href="/">afno<em>.top</em></a>
-    <div class="nav-links">
-      <a href="/#tools">Tools</a>
+    <div class="links">
+      <a href="https://tools.afno.top">Tools</a>
       <a href="https://afnano.com" target="_blank" rel="noopener">Portfolio</a>
+      <a href="https://github.com/afnno" target="_blank" rel="noopener">GitHub</a>
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle light/dark mode">◐</button>
     </div>
-    <button class="theme-btn" id="themeToggle" aria-label="Toggle light/dark mode">◐</button>
   </nav>
 
-  <main class="wrap">
-    <section class="hero" id="tools">
-      <h1>Useful tools, zero uploads.</h1>
-      <p>Everything here runs inside your browser - your PDFs and photos never leave your device. Free, no sign-up, no limits.</p>
-      <div class="badge-row">
-        <span class="badge"><b>100%</b> private</span>
-        <span class="badge"><b>0</b> files uploaded</span>
-        <span class="badge"><b>free</b> forever</span>
-      </div>
-    </section>
+  <main>
+    <p class="kicker">welcome</p>
+    <h1>afno.top</h1>
+    <p class="sub">A small corner of the internet by Afnan Omer - home of free tools that run privately in your browser.</p>
 
-    <section id="home">
-      <div class="tools" id="toolGrid"></div>
-    </section>
-
-    <section id="tool" class="panel-view hidden">
-      <div class="panel-head">
-        <button class="back-btn" id="backBtn">← All tools</button>
-        <h2 id="toolTitle"></h2>
-      </div>
-      <div class="workbench" id="toolBody"></div>
-    </section>
+    <div class="cta-grid">
+      <a class="cta-card" href="https://tools.afno.top">
+        <span class="ico">🧰</span>
+        <h2>Tools</h2>
+        <p>PDF, image, video and text utilities. Nothing is uploaded - everything runs on your device.</p>
+        <div class="chips"><span>PDF</span><span>IMAGES</span><span>VIDEO</span><span>TEXT &amp; DEV</span></div>
+        <span class="go">Open tools →</span>
+      </a>
+      <a class="cta-card" href="https://afnano.com" target="_blank" rel="noopener">
+        <span class="ico">👤</span>
+        <h2>Portfolio</h2>
+        <p>Who I am, my projects and how to reach me.</p>
+        <span class="go">Visit afnano.com →</span>
+      </a>
+    </div>
   </main>
 
-  <footer class="wrap">
-    afno.top - made by <a href="https://afnano.com" target="_blank" rel="noopener">Afnan Omer</a> · files are processed locally, never uploaded
+  <footer>
+    © <span id="year"></span> Afnan Omer · <a href="https://afnano.com">afnano.com</a> · <a href="https://github.com/afnno">GitHub</a>
   </footer>
 
-  <script type="module" src="/app.js"></script>
+  <script>
+    const root = document.documentElement;
+    const btn = document.getElementById("themeToggle");
+    const paint = () => btn.textContent = root.dataset.theme === "dark" ? "☀" : "☾";
+    paint();
+    btn.onclick = () => {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("theme", root.dataset.theme);
+      paint();
+    };
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>

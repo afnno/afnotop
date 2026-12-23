@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "afnotop-tools",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./tools"
+  },
+  "routes": [
+    { "pattern": "tools.afno.top", "custom_domain": true }
+  ]
+}

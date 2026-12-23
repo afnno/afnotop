@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "dev:tools": "wrangler dev -c wrangler.tools.jsonc --port 8788",
+    "deploy": "wrangler deploy && wrangler deploy -c wrangler.tools.jsonc"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"
