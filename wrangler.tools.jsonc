@@ -9,6 +9,6 @@
     "run_worker_first": true
   },
   "routes": [
-    { "pattern": "tools.afno.top", "custom_domain": true }
+    { "pattern": "tools.afno.top/*", "zone_name": "afno.top" }
   ]
 }
