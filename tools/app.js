@@ -416,9 +416,10 @@ const TOOLS = [
     desc: "Stamp text across every page.",
     render(body) {
       const files = singlePdfPicker(body);
-      const opts = el("div", "row",
-        field("Watermark text", `<input type="text" data-k="wm" value="CONFIDENTIAL">`) +
-        field("Opacity", `<select data-k="op"><option value="0.15">Light</option><option value="0.3" selected>Medium</option><option value="0.5">Strong</option></select>`) +
+      const opts = el("div", "row");
+      opts.append(
+        field("Watermark text", `<input type="text" data-k="wm" value="CONFIDENTIAL">`),
+        field("Opacity", `<select data-k="op"><option value="0.15">Light</option><option value="0.3" selected>Medium</option><option value="0.5">Strong</option></select>`),
         field("Size", `<select data-k="size"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select>`));
       const status = el("p");
       const btn = Object.assign(el("button", "btn"), { textContent: "Add watermark" });
@@ -494,9 +495,10 @@ const TOOLS = [
     render(body) {
       const files = [];
       const list = el("div");
-      const opts = el("div", "row",
-        field("Format", `<select data-k="fmt"><option value="keep">Keep original</option><option value="image/webp">WebP (smallest)</option><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option></select>`) +
-        field("Quality", `<select data-k="q"><option value="0.6">60%</option><option value="0.75">75%</option><option value="0.85" selected>85%</option><option value="0.95">95%</option></select>`) +
+      const opts = el("div", "row");
+      opts.append(
+        field("Format", `<select data-k="fmt"><option value="keep">Keep original</option><option value="image/webp">WebP (smallest)</option><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option></select>`),
+        field("Quality", `<select data-k="q"><option value="0.6">60%</option><option value="0.75">75%</option><option value="0.85" selected>85%</option><option value="0.95">95%</option></select>`),
         field("Max width (0 = keep)", `<input type="number" data-k="w" value="0" min="0" max="4096">`));
       const status = el("p");
       const out = el("div", "results");
@@ -543,8 +545,9 @@ const TOOLS = [
     render(body) {
       const files = [];
       const list = el("div");
-      const opts = el("div", "row",
-        field("Every N seconds", `<input type="number" data-k="step" value="2" min="0.1" step="0.1">`) +
+      const opts = el("div", "row");
+      opts.append(
+        field("Every N seconds", `<input type="number" data-k="step" value="2" min="0.1" step="0.1">`),
         field("Max frames", `<input type="number" data-k="max" value="10" min="1" max="50">`));
       const status = el("p");
       const progress = el("div", "progress hidden", "<div></div>");
@@ -844,8 +847,9 @@ const TOOLS = [
     id: "password", cat: "Text & Dev", icon: "🔑", title: "Password generator",
     desc: "Strong random passwords, generated locally.",
     render(body) {
-      const opts = el("div", "row",
-        field("Length", `<input type="number" data-k="len" value="20" min="8" max="128">`) +
+      const opts = el("div", "row");
+      opts.append(
+        field("Length", `<input type="number" data-k="len" value="20" min="8" max="128">`),
         field("Options", `<select data-k="opts">
           <option value="all" selected>Letters + numbers + symbols</option>
           <option value="alnum">Letters + numbers</option>
